@@ -1,0 +1,443 @@
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Xác nhận lịch khám - Bước 3 | Room of Health</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#6d3c21",
+              "on-primary-container": "#84c3c3",
+              "inverse-surface": "#2c3132",
+              "on-background": "#181c1d",
+              outline: "#6f7978",
+              secondary: "#4b6362",
+              "on-tertiary-fixed-variant": "#6b3a1f",
+              background: "#f6fafa",
+              "on-secondary-fixed": "#071f1f",
+              "inverse-primary": "#92d2d1",
+              tertiary: "#52260d",
+              "surface-container-highest": "#dfe3e3",
+              "secondary-fixed-dim": "#b2cbcb",
+              "on-surface-variant": "#3f4948",
+              "on-secondary-fixed-variant": "#344b4a",
+              "on-secondary": "#ffffff",
+              "on-primary": "#ffffff",
+              "outline-variant": "#bfc8c8",
+              "primary-fixed-dim": "#92d2d1",
+              "inverse-on-surface": "#edf1f1",
+              "on-error-container": "#93000a",
+              primary: "#003939",
+              "secondary-fixed": "#cee7e7",
+              "on-primary-fixed-variant": "#004f4f",
+              "surface-dim": "#d7dbdb",
+              "surface-tint": "#246868",
+              "secondary-container": "#cbe5e4",
+              "primary-container": "#005252",
+              error: "#ba1a1a",
+              "surface-container": "#ebefef",
+              "on-secondary-container": "#506766",
+              "on-primary-fixed": "#002020",
+              "on-tertiary-fixed": "#341100",
+              "surface-container-high": "#e5e9e9",
+              "on-surface": "#181c1d",
+              "tertiary-fixed": "#ffdbcb",
+              "surface-bright": "#f6fafa",
+              "surface-container-low": "#f0f4f4",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#dfe3e3",
+              "surface-container-lowest": "#ffffff",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#adeeed",
+              "tertiary-fixed-dim": "#fdb693",
+              surface: "#f6fafa",
+              "on-tertiary-container": "#eda886",
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              lg: "0.5rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              display: ["Manrope"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .fill-icon {
+        font-variation-settings: "FILL" 1;
+      }
+      .btn-primary-gradient {
+        background: linear-gradient(135deg, #003939 0%, #005252 100%);
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f6fafa;
+        color: #181c1d;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Manrope", sans-serif;
+      }
+
+      /* Toast */
+      #toast {
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(120%);
+        background: #003939;
+        color: #ffffff;
+        padding: 14px 24px;
+        border-radius: 9999px;
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 8px 32px rgba(0, 57, 57, 0.25);
+        z-index: 9999;
+        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      #toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* Row items */
+      .confirm-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.25rem;
+        border-radius: 0.75rem;
+        background: rgba(173, 238, 237, 0.12);
+        border: 1px solid rgba(0, 57, 57, 0.15);
+      }
+      .confirm-row .icon-wrap {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #adeeed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+    </style>
+    <script src="js/api.js"></script>
+  </head>
+  <body class="bg-background text-on-background min-h-screen">
+    <!-- ── Left Sidebar ─────────────────────────────────────────────── -->
+    <aside
+      class="fixed left-0 top-0 h-full w-72 bg-surface-container-highest py-8 px-6 space-y-4 hidden md:flex flex-col z-50"
+    >
+      <div class="mb-10">
+        <h1 class="font-headline font-extrabold text-primary text-xl">
+          Room of Health
+        </h1>
+        <p
+          class="text-xs uppercase tracking-widest text-on-surface-variant/70 mt-1"
+        >
+          Sức khỏe là trên hết
+        </p>
+      </div>
+      <nav class="flex-1 space-y-2">
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+          href="#"
+        >
+          <span class="material-symbols-outlined">dashboard</span
+          ><span class="font-medium">Tổng quan</span>
+        </a>
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-primary font-bold border-r-4 border-primary bg-surface-container scale-[0.98] transition-transform duration-150"
+          href="booking.html"
+          aria-current="page"
+        >
+          <span
+            class="material-symbols-outlined fill-icon"
+            style="font-variation-settings: &quot;FILL&quot; 1"
+            >calendar_add_on</span
+          >
+          <span class="font-medium">Đặt lịch khám</span>
+        </a>
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+          href="lich-kham.html"
+        >
+          <span class="material-symbols-outlined">event_available</span
+          ><span class="font-medium">Lịch của tôi</span>
+        </a>
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+          href="#"
+        >
+          <span class="material-symbols-outlined">prescriptions</span
+          ><span class="font-medium">Lịch sử đơn thuốc</span>
+        </a>
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+          href="patient-info.html"
+        >
+          <span class="material-symbols-outlined">settings</span
+          ><span class="font-medium">Quản lý hồ sơ</span>
+        </a>
+      </nav>
+      <div class="mt-auto space-y-2 pt-6">
+        <a
+          class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-primary transition-colors"
+          href="#"
+          onclick="
+            API.logout();
+            return false;
+          "
+        >
+          <span class="material-symbols-outlined">logout</span
+          ><span>Đăng xuất</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ── Main ─────────────────────────────────────────────────────── -->
+    <main class="md:ml-72 min-h-screen">
+      <!-- Top Nav -->
+      <header
+        class="flex justify-between items-center w-full px-8 py-4 sticky top-0 z-40 bg-surface/80 backdrop-blur-3xl"
+      >
+        <div class="flex items-center gap-4">
+          <span class="md:hidden material-symbols-outlined text-primary"
+            >menu</span
+          >
+          <h1 class="font-headline font-bold text-primary text-2xl">
+            Đặt lịch khám
+          </h1>
+        </div>
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-4">
+            <span
+              class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer"
+              >notifications</span
+            >
+            <div
+              class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center border-2 border-primary-fixed"
+            >
+              <span class="text-primary font-bold text-sm">K</span>
+            </div>
+          </div>
+          <button
+            class="hidden sm:block btn-primary-gradient text-on-primary py-2 px-6 rounded-full text-sm font-semibold"
+          >
+            Đặt lịch ngay
+          </button>
+        </div>
+      </header>
+
+      <div class="px-8 pb-24">
+        <div class="grid grid-cols-12 gap-8">
+          <!-- Left: Stepper + Confirmation Card -->
+          <div class="col-span-8 space-y-8">
+            <!-- Stepper -->
+            <nav
+              class="flex items-center bg-surface-container-lowest px-8 py-6 rounded-xl shadow-sm border border-outline-variant/30"
+            >
+              <!-- Step 1 done -->
+              <div class="flex flex-col items-center gap-2 flex-1">
+                <div
+                  class="w-10 h-10 rounded-full bg-secondary-container text-secondary flex items-center justify-center text-sm"
+                >
+                  <span
+                    class="material-symbols-outlined text-xl"
+                    style="font-variation-settings: &quot;FILL&quot; 1"
+                    >check_circle</span
+                  >
+                </div>
+                <span class="text-sm font-bold text-secondary font-headline"
+                  >Chọn chuyên khoa</span
+                >
+              </div>
+              <div class="h-[2px] w-16 bg-primary mx-2 flex-shrink-0"></div>
+              <!-- Step 2 done -->
+              <div class="flex flex-col items-center gap-2 flex-1">
+                <div
+                  class="w-10 h-10 rounded-full bg-secondary-container text-secondary flex items-center justify-center text-sm"
+                >
+                  <span
+                    class="material-symbols-outlined text-xl"
+                    style="font-variation-settings: &quot;FILL&quot; 1"
+                    >check_circle</span
+                  >
+                </div>
+                <span class="text-sm font-bold text-secondary font-headline"
+                  >Bác sĩ &amp; Ngày</span
+                >
+              </div>
+              <div class="h-[2px] w-16 bg-primary mx-2 flex-shrink-0"></div>
+              <!-- Step 3 active -->
+              <div class="flex flex-col items-center gap-2 flex-1">
+                <div
+                  class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm shadow-md"
+                >
+                  3
+                </div>
+                <span class="text-sm font-bold text-primary font-headline"
+                  >Xác nhận</span
+                >
+              </div>
+            </nav>
+
+            <!-- Confirmation Card -->
+            <section
+              class="bg-surface-container-lowest p-10 rounded-xl shadow-sm border border-outline-variant/20"
+            >
+              <!-- Header -->
+              <div
+                class="flex items-center gap-4 mb-8 pb-6 border-b border-outline-variant/40"
+              >
+                <div
+                  class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center shrink-0"
+                >
+                  <span class="material-symbols-outlined text-primary text-2xl"
+                    >assignment_turned_in</span
+                  >
+                </div>
+                <div>
+                  <h3 class="text-xl font-headline font-bold text-on-surface">
+                    Xác nhận thông tin lịch hẹn
+                  </h3>
+                  <p class="text-sm text-on-surface-variant mt-0.5">
+                    Vui lòng kiểm tra kỹ trước khi xác nhận đặt lịch.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Detail rows -->
+              <div class="space-y-4" id="confirm-details">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Fee box -->
+              <div
+                class="mt-8 p-6 bg-surface-container-low rounded-xl border border-outline-variant/30"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p
+                      class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1"
+                    >
+                      Phí khám dự kiến
+                    </p>
+                    <p class="text-2xl font-headline font-bold text-primary">
+                      300.000 ₫
+                    </p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs text-on-surface-variant">
+                      Hình thức thanh toán
+                    </p>
+                    <p class="text-sm font-bold text-on-surface mt-1">
+                      Thanh toán tại quầy
+                    </p>
+                  </div>
+                </div>
+                <p class="text-xs text-on-surface-variant italic mt-3">
+                  * Phí thực tế có thể thay đổi tùy theo tình trạng bệnh và các
+                  dịch vụ bổ sung tại phòng khám.
+                </p>
+              </div>
+
+              <!-- Notice -->
+              <div
+                class="mt-6 p-4 bg-secondary-container/20 rounded-xl border border-secondary/20 flex items-start gap-3"
+              >
+                <span class="material-symbols-outlined text-secondary shrink-0"
+                  >info</span
+                >
+                <p class="text-xs text-on-surface-variant leading-relaxed">
+                  Vui lòng đến trước <strong>15 phút</strong> so với giờ hẹn để
+                  hoàn tất thủ tục đăng ký. Lịch hẹn có thể bị hủy nếu bạn đến
+                  trễ quá 15 phút.
+                </p>
+              </div>
+            </section>
+
+            <!-- Action buttons -->
+            <div class="flex items-center gap-4">
+              <button
+                onclick="window.history.back()"
+                class="flex-1 py-4 text-sm font-semibold text-on-surface-variant border border-outline-variant rounded-full hover:text-primary hover:border-primary/40 transition-colors"
+              >
+                ← Quay lại
+              </button>
+              <button
+                onclick="confirmBooking()"
+                class="flex-2 btn-primary-gradient text-on-primary px-16 py-4 rounded-full font-bold shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity"
+              >
+                Xác nhận đặt lịch
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: compact summary -->
+          <aside class="col-span-4 sticky top-[88px] h-fit">
+            <div
+              class="bg-surface-container-lowest p-7 rounded-xl shadow-sm border border-outline-variant/20"
+            >
+              <h3
+                class="text-base font-headline font-bold text-on-surface mb-5 flex items-center gap-2"
+              >
+                <span class="material-symbols-outlined text-primary"
+                  >receipt_long</span
+                >
+                Tóm tắt nhanh
+              </h3>
+              <div class="space-y-3 text-sm" id="summary-quick">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast">
+      <span
+        class="material-symbols-outlined text-xl"
+        style="font-variation-settings: &quot;FILL&quot; 1"
+        >check_circle</span
+      >
+      Xác nhận lịch khám thành công!
+    </div>
+
+    <script src="js/booking-final.js"></script>
+  </body>
+</html>

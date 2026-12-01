@@ -1,0 +1,826 @@
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lịch khám của tôi – Room of Health</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#6d3c21",
+              "on-primary-container": "#84c3c3",
+              "inverse-surface": "#2c3132",
+              "on-background": "#181c1d",
+              outline: "#6f7978",
+              secondary: "#4b6362",
+              "on-tertiary-fixed-variant": "#6b3a1f",
+              background: "#f6fafa",
+              "on-secondary-fixed": "#071f1f",
+              "inverse-primary": "#92d2d1",
+              tertiary: "#52260d",
+              "surface-container-highest": "#dfe3e3",
+              "secondary-fixed-dim": "#b2cbcb",
+              "on-surface-variant": "#3f4948",
+              "on-secondary-fixed-variant": "#344b4a",
+              "on-secondary": "#ffffff",
+              "on-primary": "#ffffff",
+              "outline-variant": "#bfc8c8",
+              "primary-fixed-dim": "#92d2d1",
+              "inverse-on-surface": "#edf1f1",
+              "on-error-container": "#93000a",
+              primary: "#003939",
+              "secondary-fixed": "#cee7e7",
+              "on-primary-fixed-variant": "#004f4f",
+              "surface-dim": "#d7dbdb",
+              "surface-tint": "#246868",
+              "secondary-container": "#cbe5e4",
+              "primary-container": "#005252",
+              error: "#ba1a1a",
+              "surface-container": "#ebefef",
+              "on-secondary-container": "#506766",
+              "on-primary-fixed": "#002020",
+              "on-tertiary-fixed": "#341100",
+              "surface-container-high": "#e5e9e9",
+              "on-surface": "#181c1d",
+              "tertiary-fixed": "#ffdbcb",
+              "surface-bright": "#f6fafa",
+              "surface-container-low": "#f0f4f4",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#dfe3e3",
+              "surface-container-lowest": "#ffffff",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#adeeed",
+              "tertiary-fixed-dim": "#fdb693",
+              surface: "#f6fafa",
+              "on-tertiary-container": "#eda886",
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              lg: "0.5rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              display: ["Manrope"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --primary: #003939;
+        --on-primary: #ffffff;
+        --primary-container: #005252;
+        --on-primary-container: #84c3c3;
+        --primary-fixed: #adeeed;
+        --secondary: #4b6362;
+        --secondary-container: #cbe5e4;
+        --on-secondary-container: #506766;
+        --surface: #f6fafa;
+        --surface-container-lowest: #ffffff;
+        --surface-container-low: #f0f4f4;
+        --surface-container: #ebefef;
+        --surface-container-high: #e5e9e9;
+        --surface-container-highest: #dfe3e3;
+        --on-surface: #181c1d;
+        --on-surface-variant: #3f4948;
+        --outline: #6f7978;
+        --outline-variant: #bfc8c8;
+        --error: #ba1a1a;
+        --error-container: #ffdad6;
+        --on-error-container: #93000a;
+        --inverse-surface: #2c3132;
+        --success: #1b6b3a;
+        --success-container: #a6f4c3;
+      }
+
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .fill-icon {
+        font-variation-settings: "FILL" 1;
+      }
+      .btn-primary-gradient {
+        background: linear-gradient(135deg, #003939 0%, #005252 100%);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--surface);
+        color: var(--on-surface);
+        min-height: 100vh;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Manrope", sans-serif;
+      }
+
+      /* ─── Page body ───────────────────────────────── */
+      .page-body {
+        padding: 32px 40px;
+        max-width: 900px;
+      }
+
+      /* Tabs */
+      .tabs {
+        display: flex;
+        gap: 32px;
+        border-bottom: 1px solid var(--outline-variant);
+        margin-bottom: 40px;
+      }
+      .tab-btn {
+        background: none;
+        border: none;
+        padding-bottom: 16px;
+        font-size: 1rem;
+        font-family: inherit;
+        cursor: pointer;
+        color: var(--on-surface-variant);
+        transition: color 0.15s;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab-btn.active {
+        color: var(--primary);
+        font-weight: 700;
+        border-bottom-color: var(--primary);
+      }
+      .tab-btn:hover {
+        color: var(--primary);
+      }
+
+      /* Tab panels */
+      .tab-panel {
+        display: none;
+      }
+      .tab-panel.active {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      /* ─── Appointment Card ────────────────────────── */
+      .appt-card {
+        background: var(--surface-container-lowest);
+        border-radius: 16px;
+        padding: 28px 32px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+        transition: box-shadow 0.2s;
+      }
+      .appt-card:hover {
+        box-shadow: 0 4px 16px rgba(0, 106, 106, 0.1);
+      }
+
+      .date-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 72px;
+        padding: 12px 8px;
+        background: var(--surface-container-low);
+        border-radius: 12px;
+      }
+      .date-day {
+        font-size: 2.25rem;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--primary);
+      }
+      .date-month {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--secondary);
+        letter-spacing: 0.12em;
+        margin-top: 4px;
+        text-transform: uppercase;
+      }
+
+      .doctor-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: var(--surface-container);
+        flex-shrink: 0;
+      }
+      .doctor-initials {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--primary-container);
+        color: var(--on-primary-container);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+
+      .appt-info {
+        flex: 1;
+      }
+      .appt-doctor {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+      .appt-specialty {
+        font-size: 0.85rem;
+        color: var(--on-surface-variant);
+        margin-top: 2px;
+      }
+      .appt-time {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+      .appt-time .material-symbols-outlined {
+        font-size: 16px;
+        color: var(--secondary);
+      }
+
+      .appt-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 16px;
+        flex-shrink: 0;
+      }
+      .badge {
+        padding: 5px 14px;
+        border-radius: 50px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+      }
+      .badge-upcoming {
+        background: var(--secondary-container);
+        color: var(--on-secondary-container);
+      }
+      .badge-past {
+        background: var(--surface-container);
+        color: var(--on-surface-variant);
+      }
+      .badge-cancelled {
+        background: var(--error-container);
+        color: var(--on-error-container);
+      }
+
+      .action-btns {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .btn-cancel {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--primary);
+        font-size: 0.78rem;
+        font-weight: 700;
+        font-family: inherit;
+        transition: color 0.15s;
+        padding: 4px 0;
+      }
+      .btn-cancel:hover {
+        color: var(--error);
+      }
+      .btn-detail {
+        padding: 8px 20px;
+        border-radius: 50px;
+        border: 2px solid var(--primary);
+        background: none;
+        color: var(--primary);
+        font-size: 0.78rem;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-detail:hover {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      /* ─── Empty State ─────────────────────────────── */
+      .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 24px;
+        text-align: center;
+        background: rgba(238, 244, 244, 0.4);
+        border-radius: 16px;
+        border: 2px dashed var(--outline-variant);
+      }
+      .empty-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--surface-container);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+      .empty-icon .material-symbols-outlined {
+        font-size: 40px;
+        color: var(--on-surface-variant);
+      }
+      .empty-state h4 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 8px;
+      }
+      .empty-state p {
+        font-size: 0.85rem;
+        color: var(--on-surface-variant);
+        max-width: 280px;
+        line-height: 1.6;
+      }
+
+      /* ─── Modal Base ──────────────────────────────── */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(22, 29, 29, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+
+      .modal-box {
+        background: var(--surface-container-lowest);
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 560px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        animation: modalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      @keyframes modalIn {
+        from {
+          opacity: 0;
+          transform: scale(0.92) translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--outline-variant);
+        margin-bottom: 24px;
+      }
+      .modal-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--primary-fixed);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .modal-icon .material-symbols-outlined {
+        color: var(--primary);
+        font-size: 24px;
+      }
+      .modal-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--on-surface);
+      }
+      .modal-subtitle {
+        font-size: 0.82rem;
+        color: var(--on-surface-variant);
+        margin-top: 2px;
+      }
+
+      .detail-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: rgba(173, 238, 237, 0.12);
+        border: 1px solid rgba(0, 106, 106, 0.15);
+        margin-bottom: 10px;
+      }
+      .detail-row-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--primary-fixed);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .detail-row-icon .material-symbols-outlined {
+        color: var(--primary);
+        font-size: 18px;
+      }
+      .detail-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--on-surface-variant);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .detail-value {
+        font-size: 0.9rem;
+        color: var(--on-surface);
+        margin-top: 2px;
+        font-weight: 500;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .btn-modal-close {
+        flex: 1;
+        padding: 13px;
+        border-radius: 50px;
+        border: 1.5px solid var(--outline-variant);
+        background: none;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--on-surface-variant);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .btn-modal-close:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      /* ─── Cancel Modal ────────────────────────────── */
+      .cancel-modal-box {
+        background: var(--surface-container-lowest);
+        border-radius: 20px;
+        padding: 36px;
+        max-width: 420px;
+        width: 90%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        animation: modalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .cancel-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--error-container);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+      }
+      .cancel-icon .material-symbols-outlined {
+        color: var(--error);
+        font-size: 28px;
+      }
+      .cancel-modal-box h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--on-surface);
+        text-align: center;
+        margin-bottom: 8px;
+      }
+      .cancel-modal-box p {
+        font-size: 0.85rem;
+        color: var(--on-surface-variant);
+        text-align: center;
+        line-height: 1.6;
+      }
+      .cancel-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .btn-exit {
+        flex: 1;
+        padding: 13px;
+        border-radius: 50px;
+        border: 1.5px solid var(--outline-variant);
+        background: none;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--on-surface-variant);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .btn-exit:hover {
+        border-color: var(--outline);
+        color: var(--on-surface);
+      }
+      .btn-confirm-cancel {
+        flex: 1;
+        padding: 13px;
+        border-radius: 50px;
+        background: var(--error);
+        border: none;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #fff;
+        cursor: pointer;
+        transition: opacity 0.15s;
+      }
+      .btn-confirm-cancel:hover {
+        opacity: 0.88;
+      }
+
+      /* ─── Toast ───────────────────────────────────── */
+      .toast {
+        position: fixed;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        background: var(--inverse-surface);
+        color: #fff;
+        padding: 14px 28px;
+        border-radius: 50px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        z-index: 200;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        white-space: nowrap;
+      }
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--outline-variant);
+        border-radius: 4px;
+      }
+    </style>
+    <script src="js/api.js"></script>
+  </head>
+  <body>
+    <!-- Thanh điều hướng trái -->
+    <aside
+      class="fixed left-0 top-0 h-full w-72 bg-surface-container-highest dark:bg-inverse-surface py-8 px-6 space-y-4 hidden md:flex flex-col z-50"
+    >
+      <div class="mb-10">
+        <h1 class="font-headline font-extrabold text-primary text-xl">
+          Room of Health
+        </h1>
+        <p
+          class="text-xs uppercase tracking-widest text-on-surface-variant/70 mt-1"
+        >
+          Sức khỏe là trên hết
+        </p>
+      </div>
+      <nav class="flex-1 space-y-2">
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+          href="#"
+        >
+          <span class="material-symbols-outlined">dashboard</span
+          ><span class="font-medium">Tổng quan</span>
+        </a>
+
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+          href="booking.html"
+        >
+          <span class="material-symbols-outlined">calendar_add_on</span>
+          <span class="font-medium">Đặt lịch khám</span>
+        </a>
+
+        <!-- Lịch của tôi-->
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-primary font-bold border-r-4 border-primary bg-surface-container scale-[0.98] transition-transform duration-150"
+          href="lich-kham.html"
+          aria-current="page"
+        >
+          <span
+            class="material-symbols-outlined fill-icon"
+            style="font-variation-settings: &quot;FILL&quot; 1"
+            >event_available</span
+          >
+          <span class="font-medium">Lịch của tôi</span>
+        </a>
+
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+          href="#"
+        >
+          <span class="material-symbols-outlined">prescriptions</span
+          ><span class="font-medium">Lịch sử đơn thuốc</span>
+        </a>
+
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+          href="patient-info.html"
+        >
+          <span class="material-symbols-outlined">settings</span
+          ><span class="font-medium">Quản lý hồ sơ</span>
+        </a>
+      </nav>
+      <div class="mt-auto space-y-2 pt-6">
+        <a
+          class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-primary transition-colors"
+          href="#"
+          onclick="
+            API.logout();
+            return false;
+          "
+        >
+          <span class="material-symbols-outlined">logout</span
+          ><span>Đăng xuất</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- main -->
+    <main class="md:ml-72 min-h-screen">
+      <!-- thanh điều hướng trên-->
+      <header
+        class="flex justify-between items-center w-full px-8 py-4 sticky top-0 z-40 bg-surface/80 backdrop-blur-3xl"
+      >
+        <div class="flex items-center gap-4">
+          <span class="md:hidden material-symbols-outlined text-primary"
+            >menu</span
+          >
+          <h1 class="font-headline font-bold text-primary text-2xl">
+            Lịch khám của tôi
+          </h1>
+        </div>
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-4">
+            <span
+              class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer"
+              >notifications</span
+            >
+            <div
+              class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center border-2 border-primary-fixed"
+            >
+              <span class="text-primary font-bold text-sm">K</span>
+            </div>
+          </div>
+          <button
+            class="hidden sm:block btn-primary-gradient text-on-primary py-2 px-6 rounded-full text-sm font-semibold"
+            onclick="window.location.href = 'booking.html'"
+          >
+            Đặt lịch ngay
+          </button>
+        </div>
+      </header>
+
+      <!-- PAGE BODY -->
+      <div class="page-body">
+        <!-- tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('upcoming', this)">
+            Sắp tới
+          </button>
+          <button class="tab-btn" onclick="switchTab('past', this)">
+            Đã qua
+          </button>
+          <button class="tab-btn" onclick="switchTab('cancelled', this)">
+            Đã hủy
+          </button>
+        </div>
+
+        <!-- tab: lịch khám sắp tới -->
+        <div class="tab-panel active" id="tab-upcoming">
+          <div id="list-upcoming"></div>
+        </div>
+
+        <!--tab: lịch đã khám -->
+        <div class="tab-panel" id="tab-past">
+          <div id="list-past"></div>
+        </div>
+
+        <!-- tab: hủy-->
+        <div class="tab-panel" id="tab-cancelled">
+          <div id="list-cancelled"></div>
+        </div>
+      </div>
+    </main>
+
+    <!--xem chi tiết lịch hẹn-->
+    <div
+      class="modal-overlay"
+      id="modal-detail"
+      onclick="closeDetailIfBackground(event)"
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <div class="modal-icon">
+            <span class="material-symbols-outlined">assignment_turned_in</span>
+          </div>
+          <div>
+            <div class="modal-title">Chi tiết lịch hẹn</div>
+            <div class="modal-subtitle">
+              Thông tin đầy đủ về buổi khám của bạn
+            </div>
+          </div>
+        </div>
+        <div id="modal-detail-content"></div>
+        <div class="modal-actions">
+          <button class="btn-modal-close" onclick="closeModal('modal-detail')">
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!--xác nhận hủy-->
+    <div
+      class="modal-overlay"
+      id="modal-cancel"
+      onclick="closeDetailIfBackground(event)"
+    >
+      <div class="cancel-modal-box">
+        <div class="cancel-icon">
+          <span class="material-symbols-outlined">warning</span>
+        </div>
+        <h3>Xác nhận hủy lịch hẹn?</h3>
+        <p>
+          Hành động này không thể hoàn tác. Lịch hẹn của bạn sẽ bị hủy và không
+          thể khôi phục.
+        </p>
+        <div class="cancel-actions">
+          <button class="btn-exit" onclick="closeModal('modal-cancel')">
+            Thoát
+          </button>
+          <button class="btn-confirm-cancel" id="btn-confirm-cancel-action">
+            Xác nhận hủy
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    //backend
+    <script src="js/lich-kham.js"></script>
+  </body>
+</html>

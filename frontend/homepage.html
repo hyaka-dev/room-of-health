@@ -1,0 +1,335 @@
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Room of Health - Truy cập Không gian Sức khỏe của bạn</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: "#f7fafa",
+              primary: "#00535b",
+              "on-primary": "#ffffff",
+              "secondary-container": "#a9ece5",
+              "surface-container-low": "#f1f4f4",
+              "surface-container-high": "#e2e9eb",
+              "on-surface": "#181c1d",
+              "on-surface-variant": "#3e494a",
+              outline: "#6f797a",
+              background: "#f2fbfe",
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              body: ["Manrope"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Manrope", sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .modal-content {
+        max-height: 90vh;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 5px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: rgba(150, 150, 150, 0.3);
+        border-radius: 9999px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(150, 150, 150, 0.5);
+      }
+    </style>
+    <script src="js/api.js"></script>
+  </head>
+  <body class="bg-surface text-on-surface overflow-x-hidden">
+    <nav
+      class="fixed top-0 w-full z-40 bg-white/80 backdrop-blur-xl flex justify-between items-center px-12 h-20 shadow-xl shadow-teal-900/5"
+    >
+      <div class="text-2xl font-bold tracking-tighter text-teal-950">
+        ROOM of HEALTH
+      </div>
+      <div class="hidden md:flex items-center space-x-6">
+        <button
+          onclick="toggleModal2()"
+          class="font-medium text-teal-600 hover:text-teal-900"
+        >
+          Đăng nhập
+        </button>
+        <button
+          onclick="toggleModal()"
+          class="bg-primary text-on-primary px-8 py-3 rounded-xl font-semibold hover:scale-105 transition-all"
+        >
+          Đăng ký
+        </button>
+      </div>
+    </nav>
+
+    <main class="min-h-screen flex items-center justify-center pt-20 pb-12">
+      <div class="container mx-auto px-6 text-center">
+        <h1 class="text-5xl font-bold text-primary mb-4">
+          Chào mừng đến với ROOM of HEALTH
+        </h1>
+        <p class="text-on-surface-variant">
+          Hệ thống quản lý sức khỏe toàn diện.
+        </p>
+      </div>
+    </main>
+
+    <!-- UI Đăng ký -->
+    <div
+      id="registerModal"
+      class="fixed inset-0 z-[60] hidden items-center justify-center p-4"
+    >
+      <!-- Overlay nền -->
+      <div
+        onclick="toggleModal()"
+        class="absolute inset-0 bg-black/50 backdrop-blur-sm"
+      ></div>
+
+      <!-- Modal Container: Giới hạn chiều cao tối đa 90vh và dùng Flex column -->
+      <div
+        class="relative bg-background w-full max-w-md max-h-[90vh] flex flex-col rounded-[2.5rem] shadow-2xl overflow-hidden pt-10 pb-8 modal-content border border-white/20"
+      >
+        <!-- Nút đóng -->
+        <button
+          onclick="toggleModal()"
+          class="absolute top-6 right-6 z-10 text-on-surface-variant hover:text-primary transition-colors"
+        >
+          <span class="material-symbols-outlined">close</span>
+        </button>
+
+        <!-- Hiệu ứng nền mờ -->
+        <div
+          class="absolute -top-24 -right-24 w-64 h-64 bg-secondary-container/20 rounded-full blur-[100px] -z-10 pointer-events-none"
+        ></div>
+        <div
+          class="absolute top-1/2 -left-32 w-80 h-80 bg-primary/5 rounded-full blur-[120px] -z-10 pointer-events-none"
+        ></div>
+
+        <!-- Phần Header cố định ở trên -->
+        <div class="px-6 shrink-0">
+          <div class="flex items-center justify-center mb-4">
+            <span
+              class="font-headline font-extrabold text-primary tracking-tight text-xl uppercase"
+              >ROOM of HEALTH</span
+            >
+          </div>
+
+          <div class="text-center mb-5">
+            <h2
+              class="text-3xl font-headline font-extrabold text-on-surface leading-tight"
+            >
+              Đăng ký tài khoản <br />
+              phòng khám
+            </h2>
+          </div>
+        </div>
+
+        <!-- Vùng Scroll chứa các Label và Input -->
+        <div
+          class="px-6 overflow-y-auto flex-1 space-y-4 custom-scrollbar py-1"
+        >
+          <!-- Input 1: Màu gốc (surface-container-low) -->
+          <div class="group">
+            <label
+              class="block text-base font-semibold text-on-surface-variant mb-1.5 ml-1"
+              >Họ và Tên</label
+            >
+            <input
+              class="w-full bg-surface-container-low border-0 border-b-2 border-transparent focus:ring-0 focus:border-primary rounded-xl py-4 px-4 text-on-surface transition-all placeholder:text-outline/60"
+              placeholder="Họ và Tên"
+              type="text"
+              id="reg-fullname"
+            />
+          </div>
+
+          <div class="group">
+            <label
+              class="block text-base font-semibold text-on-surface-variant mb-1.5 ml-1"
+              >Ngày sinh</label
+            >
+            <input
+              class="w-full bg-surface-container-low border-0 border-b-2 border-transparent focus:ring-0 focus:border-primary rounded-xl py-4 px-4 text-on-surface transition-all placeholder:text-outline/60"
+              placeholder="vd: 10/02/2005"
+              type="date"
+              id="reg-dob"
+            />
+          </div>
+
+          <div class="group">
+            <label
+              class="block text-base font-semibold text-on-surface-variant mb-1.5 ml-1"
+              >Số điện thoại</label
+            >
+            <input
+              class="w-full bg-surface-container-high/70 border-0 border-b-2 border-transparent focus:ring-0 focus:border-primary rounded-xl py-4 px-4 text-on-surface transition-all placeholder:text-outline/60"
+              placeholder="Ví dụ: 0905123456"
+              type="tel"
+              id="reg-phone"
+            />
+          </div>
+
+          <!-- Input 3: Màu gốc (surface-container-low) -->
+          <div class="group">
+            <label
+              class="block text-base font-semibold text-on-surface-variant mb-1.5 ml-1"
+              >Email của bạn</label
+            >
+            <input
+              class="w-full bg-surface-container-low border-0 border-b-2 border-transparent focus:ring-0 focus:border-primary rounded-xl py-4 px-4 text-on-surface transition-all placeholder:text-outline/60"
+              placeholder="vd: emailcuatoi@gmail.com"
+              type="email"
+              id="reg-email"
+            />
+          </div>
+
+          <!-- Input 4: Màu so le (surface-container-high) -->
+          <div class="group relative">
+            <label
+              class="block text-base font-semibold text-on-surface-variant mb-1.5 ml-1"
+              >Tạo mật khẩu</label
+            >
+            <div class="relative">
+              <input
+                id="register-password"
+                class="w-full bg-surface-container-high/70 border-0 border-b-2 border-transparent focus:ring-0 focus:border-primary rounded-xl py-4 px-4 pr-12 text-on-surface transition-all placeholder:text-outline/60"
+                placeholder="••••••••"
+                type="password"
+                id="register-password"
+              />
+
+              <span
+                class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline/50 hover:text-primary cursor-pointer select-none transition-colors"
+                onclick="togglePassword('register-password', this)"
+                >visibility_off</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Phần Footer chứa nút Tạo tài khoản cố định ở dưới -->
+        <div class="px-6 pt-4 shrink-0 bg-background/80 backdrop-blur-xs">
+          <button
+            class="w-full bg-primary hover:bg-teal-700 text-on-primary py-4 rounded-xl font-bold text-lg shadow-lg transition-all active:scale-[0.98]"
+          >
+            Tạo tài khoản
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- UI Đăng nhập -->
+    <div
+      id="loginButton"
+      class="fixed inset-0 z-[60] hidden items-center justify-center p-4"
+    >
+      <div
+        onclick="toggleModal2()"
+        class="absolute inset-0 bg-black/50 backdrop-blur-sm"
+      ></div>
+
+      <div
+        class="relative bg-background w-full max-w-md rounded-[2.5rem] shadow-2xl overflow-hidden px-6 pt-12 pb-12 modal-content border border-white/20"
+      >
+        <button
+          onclick="toggleModal2()"
+          class="absolute top-6 right-6 text-on-surface-variant hover:text-primary transition-colors"
+        >
+          <span class="material-symbols-outlined">close</span>
+        </button>
+
+        <div
+          class="absolute -top-24 -right-24 w-64 h-64 bg-secondary-container/20 rounded-full blur-[100px] -z-10"
+        ></div>
+        <div
+          class="absolute top-1/2 -left-32 w-80 h-80 bg-primary/5 rounded-full blur-[120px] -z-10"
+        ></div>
+
+        <div class="flex items-center justify-center mb-8">
+          <span
+            class="font-headline font-extrabold text-primary tracking-tight text-xl uppercase"
+            >ROOM of HEALTH</span
+          >
+        </div>
+
+        <div class="text-center mb-5">
+          <h2
+            class="text-3xl font-headline font-extrabold text-on-surface leading-tight"
+          >
+            Đăng nhập tài khoản
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="group">
+            <label
+              class="block text-base font-semibold text-on-surface-variant mb-1.5 ml-1"
+              >Số điện thoại</label
+            >
+            <input
+              class="w-full bg-surface-container-low border-0 border-b-2 border-transparent focus:ring-0 focus:border-primary rounded-xl py-4 px-4 text-on-surface transition-all placeholder:text-outline/60"
+              placeholder="Nhập số điện thoại của bạn"
+              type="text"
+              id="login-id"
+            />
+          </div>
+
+          <div class="group relative">
+            <label
+              class="block text-base font-semibold text-on-surface-variant mb-1.5 ml-1"
+              >Mật khẩu</label
+            >
+            <div class="relative">
+              <input
+                class="w-full bg-surface-container-low border-0 border-b-2 border-transparent focus:ring-0 focus:border-primary rounded-xl py-4 px-4 text-on-surface transition-all placeholder:text-outline/60"
+                placeholder="••••••••"
+                type="password"
+                id="login-password"
+              />
+
+              <span
+                class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline/50 cursor-pointer select-none"
+                onclick="togglePassword('login-password', this)"
+                >visibility_off</span
+              >
+            </div>
+          </div>
+
+          <button
+            class="w-full bg-primary hover:bg-teal-700 text-on-primary py-5 rounded-xl font-bold text-lg shadow-lg transition-all active:scale-[0.98] mt-4"
+          >
+            Đăng nhập
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="js/homepage.js"></script>
+  </body>
+</html>

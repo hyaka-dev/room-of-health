@@ -1,0 +1,642 @@
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Đặt lịch khám - Bước 1 | Room of Health</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#6d3c21",
+              "on-primary-container": "#84c3c3",
+              "inverse-surface": "#2c3132",
+              "on-background": "#181c1d",
+              outline: "#6f7978",
+              secondary: "#4b6362",
+              "on-tertiary-fixed-variant": "#6b3a1f",
+              background: "#f6fafa",
+              "on-secondary-fixed": "#071f1f",
+              "inverse-primary": "#92d2d1",
+              tertiary: "#52260d",
+              "surface-container-highest": "#dfe3e3",
+              "secondary-fixed-dim": "#b2cbcb",
+              "on-surface-variant": "#3f4948",
+              "on-secondary-fixed-variant": "#344b4a",
+              "on-secondary": "#ffffff",
+              "on-primary": "#ffffff",
+              "outline-variant": "#bfc8c8",
+              "primary-fixed-dim": "#92d2d1",
+              "inverse-on-surface": "#edf1f1",
+              "on-error-container": "#93000a",
+              primary: "#003939",
+              "secondary-fixed": "#cee7e7",
+              "on-primary-fixed-variant": "#004f4f",
+              "surface-dim": "#d7dbdb",
+              "surface-tint": "#246868",
+              "secondary-container": "#cbe5e4",
+              "primary-container": "#005252",
+              error: "#ba1a1a",
+              "surface-container": "#ebefef",
+              "on-secondary-container": "#506766",
+              "on-primary-fixed": "#002020",
+              "on-tertiary-fixed": "#341100",
+              "surface-container-high": "#e5e9e9",
+              "on-surface": "#181c1d",
+              "tertiary-fixed": "#ffdbcb",
+              "surface-bright": "#f6fafa",
+              "surface-container-low": "#f0f4f4",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#dfe3e3",
+              "surface-container-lowest": "#ffffff",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#adeeed",
+              "tertiary-fixed-dim": "#fdb693",
+              surface: "#f6fafa",
+              "on-tertiary-container": "#eda886",
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              lg: "0.5rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              display: ["Manrope"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .fill-icon {
+        font-variation-settings: "FILL" 1;
+      }
+      .btn-primary-gradient {
+        background: linear-gradient(135deg, #003939 0%, #005252 100%);
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f6fafa;
+        color: #181c1d;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Manrope", sans-serif;
+      }
+      .specialty-card.selected {
+        border-color: #003939;
+        box-shadow: 0 0 0 3px rgba(0, 57, 57, 0.12);
+      }
+      .specialty-card.selected .specialty-icon {
+        background-color: #005252;
+        color: #ffffff;
+      }
+    </style>
+    <script src="js/api.js"></script>
+  </head>
+  <body class="bg-background text-on-background min-h-screen">
+    <!-- thanh điều hướng trái -->
+    <aside
+      class="fixed left-0 top-0 h-full w-72 bg-surface-container-highest dark:bg-inverse-surface py-8 px-6 space-y-4 hidden md:flex flex-col z-50"
+    >
+      <div class="mb-10">
+        <h1
+          class="text-xl font-headline font-extrabold text-primary dark:text-primary-fixed"
+        >
+          Room of Health
+        </h1>
+        <p
+          class="text-xs uppercase tracking-widest text-on-surface-variant/70 mt-1"
+        >
+          Sức khỏe là trên hết
+        </p>
+      </div>
+
+      <nav class="flex-1 space-y-2">
+        <!-- Tổng quan -->
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary transition-colors"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="dashboard"
+            >dashboard</span
+          >
+          <span class="font-medium">Tổng quan</span>
+        </a>
+
+        <!-- Đặt lịch khám -->
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-primary dark:text-primary-fixed font-bold border-r-4 border-primary dark:border-primary-fixed bg-surface-container scale-[0.98] transition-transform duration-150"
+          href="booking.html"
+          aria-current="page"
+        >
+          <span
+            class="material-symbols-outlined fill-icon"
+            data-icon="event_available"
+            style="font-variation-settings: &quot;FILL&quot; 1"
+            >calendar_add_on</span
+          >
+          <span class="font-medium">Đặt lịch khám</span>
+        </a>
+
+        <!-- Lịch của tôi-->
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary transition-colors"
+          href="lich-kham.html"
+        >
+          <span class="material-symbols-outlined" data-icon="event_available"
+            >event_available</span
+          >
+          <span class="font-medium">Lịch của tôi</span>
+        </a>
+
+        <!-- Lịch sử đơn thuốc -->
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary transition-colors"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="prescriptions"
+            >prescriptions</span
+          >
+          <span class="font-medium">Lịch sử đơn thuốc</span>
+        </a>
+
+        <!-- Quản lý hồ sơ-->
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary transition-colors"
+          href="patient-info.html"
+        >
+          <span class="material-symbols-outlined" data-icon="settings"
+            >settings</span
+          >
+          <span class="font-medium">Quản lý hồ sơ</span>
+        </a>
+      </nav>
+
+      <div class="mt-auto space-y-2 pt-6">
+        <a
+          class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-primary transition-colors"
+          href="#"
+          onclick="
+            API.logout();
+            return false;
+          "
+        >
+          <span class="material-symbols-outlined" data-icon="logout"
+            >logout</span
+          >
+          <span>Đăng xuất</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- main -->
+    <main class="md:ml-72 min-h-screen">
+      <!-- thanh điều hướng trên -->
+      <header
+        class="flex justify-between items-center w-full px-8 py-4 sticky top-0 z-40 bg-surface/80 backdrop-blur-3xl"
+      >
+        <div class="flex items-center gap-4">
+          <span class="md:hidden material-symbols-outlined text-primary"
+            >menu</span
+          >
+          <h1 class="font-headline font-bold text-primary text-2xl">
+            Đặt lịch khám
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-4">
+            <span
+              class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer"
+              data-icon="notifications"
+              >notifications</span
+            >
+            <div
+              class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center border-2 border-primary-fixed"
+            >
+              <span class="text-primary font-bold text-sm">K</span>
+            </div>
+          </div>
+
+          <button
+            class="hidden sm:block btn-primary-gradient text-on-primary py-2 px-6 rounded-full text-sm font-semibold"
+          >
+            Đặt lịch ngay
+          </button>
+        </div>
+      </header>
+
+      <!-- body -->
+      <div class="px-8 pb-24">
+        <div class="grid grid-cols-12 gap-8">
+          <!-- Left: Booking Flow -->
+          <div class="col-span-8 space-y-8">
+            <!-- Stepper -->
+            <nav
+              class="flex items-center bg-surface-container-lowest px-8 py-6 rounded-xl shadow-sm border border-outline-variant/30"
+            >
+              <!-- Step 1: Active -->
+              <div class="flex flex-col items-center gap-2 flex-1">
+                <div
+                  class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm shadow-md"
+                >
+                  1
+                </div>
+                <span class="text-sm font-bold text-primary font-headline"
+                  >Chọn chuyên khoa</span
+                >
+              </div>
+              <div
+                class="h-[2px] w-16 bg-outline-variant mx-2 flex-shrink-0"
+              ></div>
+
+              <!-- Step 2: Inactive -->
+              <div class="flex flex-col items-center gap-2 flex-1 opacity-40">
+                <div
+                  class="w-10 h-10 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-bold text-sm"
+                >
+                  2
+                </div>
+                <span class="text-sm text-on-surface-variant font-headline"
+                  >Bác sĩ &amp; Ngày</span
+                >
+              </div>
+              <div
+                class="h-[2px] w-16 bg-outline-variant mx-2 flex-shrink-0"
+              ></div>
+
+              <!-- Step 3: Inactive -->
+              <div class="flex flex-col items-center gap-2 flex-1 opacity-40">
+                <div
+                  class="w-10 h-10 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-bold text-sm"
+                >
+                  3
+                </div>
+                <span class="text-sm text-on-surface-variant font-headline"
+                  >Xác nhận</span
+                >
+              </div>
+            </nav>
+
+            <!-- b1: chọn khoa -->
+            <section class="bg-surface-container-lowest p-8 rounded-xl">
+              <div class="mb-6">
+                <h3
+                  class="text-xl font-headline font-bold text-on-surface mb-1"
+                >
+                  Chọn chuyên khoa
+                </h3>
+                <p class="text-sm text-on-surface-variant">
+                  Vui lòng chọn lĩnh vực y tế bạn muốn thăm khám.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-4" id="specialty-grid">
+                <!-- thẻ 1 -->
+                <button
+                  onclick="selectSpecialty(this, 'Nội khoa', 'home_health')"
+                  class="specialty-card group p-6 rounded-xl bg-surface-container border-2 border-transparent hover:border-primary/40 transition-all text-center flex flex-col items-center gap-3 active:scale-95"
+                >
+                  <div
+                    class="specialty-icon w-14 h-14 rounded-full bg-secondary-container/40 flex items-center justify-center transition-colors"
+                  >
+                    <span
+                      class="material-symbols-outlined text-2xl text-secondary"
+                      >home_health</span
+                    >
+                  </div>
+                  <span class="text-sm font-bold font-headline text-on-surface"
+                    >Nội khoa</span
+                  >
+                </button>
+
+                <!-- thẻ 2 -->
+                <button
+                  onclick="selectSpecialty(this, 'Ngoại khoa', 'surgical')"
+                  class="specialty-card group p-6 rounded-xl bg-surface-container border-2 border-transparent hover:border-primary/40 transition-all text-center flex flex-col items-center gap-3 active:scale-95"
+                >
+                  <div
+                    class="specialty-icon w-14 h-14 rounded-full bg-secondary-container/40 flex items-center justify-center transition-colors"
+                  >
+                    <span
+                      class="material-symbols-outlined text-2xl text-secondary"
+                      >surgical</span
+                    >
+                  </div>
+                  <span class="text-sm font-bold font-headline text-on-surface"
+                    >Ngoại khoa</span
+                  >
+                </button>
+
+                <!-- thẻ 3 -->
+                <button
+                  onclick="selectSpecialty(this, 'Tim mạch', 'cardiology')"
+                  class="specialty-card group p-6 rounded-xl bg-surface-container border-2 border-transparent hover:border-primary/40 transition-all text-center flex flex-col items-center gap-3 active:scale-95"
+                >
+                  <div
+                    class="specialty-icon w-14 h-14 rounded-full bg-secondary-container/40 flex items-center justify-center transition-colors"
+                  >
+                    <span
+                      class="material-symbols-outlined text-2xl text-secondary"
+                      >cardiology</span
+                    >
+                  </div>
+                  <span class="text-sm font-bold font-headline text-on-surface"
+                    >Tim mạch</span
+                  >
+                </button>
+
+                <!-- thẻ 4 -->
+                <button
+                  onclick="selectSpecialty(this, 'Da liễu', 'dermatology')"
+                  class="specialty-card group p-6 rounded-xl bg-surface-container border-2 border-transparent hover:border-primary/40 transition-all text-center flex flex-col items-center gap-3 active:scale-95"
+                >
+                  <div
+                    class="specialty-icon w-14 h-14 rounded-full bg-secondary-container/40 flex items-center justify-center transition-colors"
+                  >
+                    <span
+                      class="material-symbols-outlined text-2xl text-secondary"
+                      >dermatology</span
+                    >
+                  </div>
+                  <span class="text-sm font-bold font-headline text-on-surface"
+                    >Da liễu</span
+                  >
+                </button>
+
+                <!-- thẻ 5 -->
+                <button
+                  onclick="selectSpecialty(this, 'Nhi khoa', 'child_care')"
+                  class="specialty-card group p-6 rounded-xl bg-surface-container border-2 border-transparent hover:border-primary/40 transition-all text-center flex flex-col items-center gap-3 active:scale-95"
+                >
+                  <div
+                    class="specialty-icon w-14 h-14 rounded-full bg-secondary-container/40 flex items-center justify-center transition-colors"
+                  >
+                    <span
+                      class="material-symbols-outlined text-2xl text-secondary"
+                      >child_care</span
+                    >
+                  </div>
+                  <span class="text-sm font-bold font-headline text-on-surface"
+                    >Nhi khoa</span
+                  >
+                </button>
+
+                <!-- thẻ 6 -->
+                <button
+                  onclick="selectSpecialty(this, 'Tai Mũi Họng', 'hearing')"
+                  class="specialty-card group p-6 rounded-xl bg-surface-container border-2 border-transparent hover:border-primary/40 transition-all text-center flex flex-col items-center gap-3 active:scale-95"
+                >
+                  <div
+                    class="specialty-icon w-14 h-14 rounded-full bg-secondary-container/40 flex items-center justify-center transition-colors"
+                  >
+                    <span
+                      class="material-symbols-outlined text-2xl text-secondary"
+                      >hearing</span
+                    >
+                  </div>
+                  <span class="text-sm font-bold font-headline text-on-surface"
+                    >Tai Mũi Họng</span
+                  >
+                </button>
+              </div>
+            </section>
+
+            <!-- khung mô tả bênh lí -->
+            <section class="bg-surface-container-lowest p-8 rounded-xl">
+              <div class="flex items-center gap-4 mb-6">
+                <div
+                  class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-secondary shrink-0"
+                >
+                  <span class="material-symbols-outlined">clinical_notes</span>
+                </div>
+                <div>
+                  <h3 class="text-xl font-headline font-bold text-on-surface">
+                    Mô tả tình trạng sức khỏe
+                  </h3>
+                  <p class="text-sm text-on-surface-variant">
+                    Mô tả triệu chứng giúp bác sĩ chuẩn bị tốt hơn trước buổi
+                    khám.
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label
+                  class="block text-sm font-bold text-primary uppercase tracking-wider pl-1"
+                  >Triệu chứng / Lý do khám</label
+                >
+                <textarea
+                  id="condition-text"
+                  rows="5"
+                  oninput="updateCondition(this.value)"
+                  class="w-full bg-surface-container border-none rounded-lg py-4 px-5 text-on-surface focus:ring-2 focus:ring-primary/20 transition-all resize-none text-sm leading-relaxed"
+                  placeholder="vd: Tôi bị đau ngực khi gắng sức trong 3 ngày qua, kèm theo khó thở và hồi hộp..."
+                ></textarea>
+                <p class="text-xs text-on-surface-variant pl-1">
+                  Thông tin này sẽ được chia sẻ với bác sĩ phụ trách của bạn.
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <!-- bên phải: phần tóm tắt -->
+          <aside class="col-span-4 sticky top-[88px] h-fit space-y-6">
+            <div
+              class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/20"
+            >
+              <h3
+                class="text-lg font-headline font-bold text-on-surface mb-6 flex items-center gap-2"
+              >
+                <span class="material-symbols-outlined text-primary text-xl"
+                  >assignment</span
+                >
+                Tóm tắt lịch hẹn
+              </h3>
+              <div class="space-y-5">
+                <!-- chuyên khoa -->
+                <div
+                  class="flex items-start gap-4 p-4 border border-dashed border-outline-variant rounded-xl bg-surface-container-low/40"
+                  id="summary-specialty-block"
+                >
+                  <div
+                    class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0"
+                  >
+                    <span
+                      class="material-symbols-outlined text-outline text-xl"
+                      id="summary-specialty-icon"
+                      >category</span
+                    >
+                  </div>
+                  <div>
+                    <p
+                      class="text-xs font-bold text-on-surface-variant uppercase tracking-widest"
+                    >
+                      Chuyên khoa
+                    </p>
+                    <p
+                      class="text-sm text-outline font-body mt-0.5"
+                      id="summary-specialty-text"
+                    >
+                      Chưa chọn chuyên khoa
+                    </p>
+                  </div>
+                </div>
+
+                <!-- bác sĩ -->
+                <div
+                  class="flex items-start gap-4 p-4 border border-dashed border-outline-variant rounded-xl bg-surface-container-low/40"
+                >
+                  <div
+                    class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-outline text-xl"
+                      >person</span
+                    >
+                  </div>
+                  <div>
+                    <p
+                      class="text-xs font-bold text-on-surface-variant uppercase tracking-widest"
+                    >
+                      Bác sĩ
+                    </p>
+                    <p class="text-sm text-outline font-body mt-0.5">
+                      Chưa chọn bác sĩ
+                    </p>
+                  </div>
+                </div>
+
+                <!-- thời gian -->
+                <div
+                  class="flex items-start gap-4 p-4 border border-dashed border-outline-variant rounded-xl bg-surface-container-low/40"
+                >
+                  <div
+                    class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-outline text-xl"
+                      >schedule</span
+                    >
+                  </div>
+                  <div>
+                    <p
+                      class="text-xs font-bold text-on-surface-variant uppercase tracking-widest"
+                    >
+                      Thời gian
+                    </p>
+                    <p class="text-sm text-outline font-body mt-0.5">
+                      Chưa chọn thời gian
+                    </p>
+                  </div>
+                </div>
+
+                <!-- triệu chứng -->
+                <div
+                  class="flex items-start gap-4 p-4 border border-dashed border-outline-variant rounded-xl bg-surface-container-low/40"
+                  id="summary-condition-block"
+                >
+                  <div
+                    class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-outline text-xl"
+                      >clinical_notes</span
+                    >
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <p
+                      class="text-xs font-bold text-on-surface-variant uppercase tracking-widest"
+                    >
+                      Tình trạng
+                    </p>
+                    <p
+                      class="text-sm text-outline font-body mt-0.5 break-words"
+                      id="summary-condition-text"
+                    >
+                      Chưa nhập mô tả
+                    </p>
+                  </div>
+                </div>
+
+                <!--phí dự định-->
+                <div class="pt-5 border-t border-outline-variant">
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="text-sm text-on-surface-variant"
+                      >Phí khám dự kiến</span
+                    >
+                    <span class="text-base font-bold font-headline text-primary"
+                      >300.000đ</span
+                    >
+                  </div>
+                  <p class="text-[11px] text-on-surface-variant italic">
+                    * Phí thực tế có thể thay đổi tùy theo tình trạng bệnh.
+                  </p>
+                </div>
+
+                <button
+                  id="next-btn"
+                  onclick="goToStep2()"
+                  class="w-full btn-primary-gradient text-on-primary py-4 rounded-full font-bold shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+                  disabled
+                >
+                  Tiếp theo
+                </button>
+                <p
+                  class="text-xs text-center text-on-surface-variant"
+                  id="next-hint"
+                >
+                  Chọn chuyên khoa để tiếp tục
+                </p>
+              </div>
+            </div>
+
+            <!-- nhắc nhở-->
+            <div
+              class="p-5 bg-secondary-container/20 rounded-xl border border-secondary/20 flex items-start gap-4"
+            >
+              <span
+                class="material-symbols-outlined text-secondary text-xl shrink-0"
+                >info</span
+              >
+              <div>
+                <h4 class="text-sm font-bold font-headline text-secondary mb-1">
+                  Lưu ý quan trọng
+                </h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">
+                  Vui lòng đến trước 15 phút so với giờ hẹn để hoàn tất thủ tục
+                  đăng ký tại quầy lễ tân.
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/booking.js"></script>
+  </body>
+</html>

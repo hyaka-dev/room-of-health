@@ -1,0 +1,9 @@
+# Các file rác của VS Code
+.vscode/
+*.log
+
+# Nếu sau này bạn dùng npm/node
+node_modules/
+dist/
+data/
+.env
