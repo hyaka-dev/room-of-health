@@ -1,0 +1,363 @@
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tổng quan – Room of Health</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#6d3c21",
+              "on-primary-container": "#84c3c3",
+              "inverse-surface": "#2c3132",
+              "on-background": "#181c1d",
+              outline: "#6f7978",
+              secondary: "#4b6362",
+              "on-tertiary-fixed-variant": "#6b3a1f",
+              background: "#f6fafa",
+              "on-secondary-fixed": "#071f1f",
+              "inverse-primary": "#92d2d1",
+              tertiary: "#52260d",
+              "surface-container-highest": "#dfe3e3",
+              "secondary-fixed-dim": "#b2cbcb",
+              "on-surface-variant": "#3f4948",
+              "on-secondary-fixed-variant": "#344b4a",
+              "on-secondary": "#ffffff",
+              "on-primary": "#ffffff",
+              "outline-variant": "#bfc8c8",
+              "primary-fixed-dim": "#92d2d1",
+              "inverse-on-surface": "#edf1f1",
+              "on-error-container": "#93000a",
+              primary: "#003939",
+              "secondary-fixed": "#cee7e7",
+              "on-primary-fixed-variant": "#004f4f",
+              "surface-dim": "#d7dbdb",
+              "surface-tint": "#246868",
+              "secondary-container": "#cbe5e4",
+              "primary-container": "#005252",
+              error: "#ba1a1a",
+              "surface-container": "#ebefef",
+              "on-secondary-container": "#506766",
+              "on-primary-fixed": "#002020",
+              "on-tertiary-fixed": "#341100",
+              "surface-container-high": "#e5e9e9",
+              "on-surface": "#181c1d",
+              "tertiary-fixed": "#ffdbcb",
+              "surface-bright": "#f6fafa",
+              "surface-container-low": "#f0f4f4",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#dfe3e3",
+              "surface-container-lowest": "#ffffff",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#adeeed",
+              "tertiary-fixed-dim": "#fdb693",
+              surface: "#f6fafa",
+              "on-tertiary-container": "#eda886",
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              lg: "0.5rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              display: ["Manrope"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .fill-icon {
+        font-variation-settings: "FILL" 1;
+      }
+      .btn-primary-gradient {
+        background: linear-gradient(135deg, #003939 0%, #005252 100%);
+      }
+      .skeleton {
+        background: linear-gradient(
+          90deg,
+          #ebefef 25%,
+          #f6fafa 37%,
+          #ebefef 63%
+        );
+        background-size: 400% 100%;
+        animation: sk 1.4s ease infinite;
+        border-radius: 0.75rem;
+      }
+      @keyframes sk {
+        0% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0 50%;
+        }
+      }
+    </style>
+    <script src="js/api.js"></script>
+  </head>
+  <body class="bg-surface text-on-surface font-body">
+    <!-- Thanh điều hướng trái -->
+    <aside
+      class="fixed left-0 top-0 h-full w-72 bg-surface-container-highest py-8 px-6 space-y-4 hidden md:flex flex-col z-50"
+    >
+      <div class="mb-10">
+        <h1 class="font-headline font-extrabold text-primary text-xl">
+          Room of Health
+        </h1>
+        <p
+          class="text-xs uppercase tracking-widest text-on-surface-variant/70 mt-1"
+        >
+          Sức khỏe là trên hết
+        </p>
+      </div>
+      <nav class="flex-1 space-y-2">
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-primary font-bold border-r-4 border-primary bg-surface-container scale-[0.98] transition-transform duration-150"
+          href="tong-quan.html"
+          aria-current="page"
+          ><span class="material-symbols-outlined fill-icon">dashboard</span
+          ><span class="font-medium">Tổng quan</span></a
+        >
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+          href="booking.html"
+          ><span class="material-symbols-outlined">calendar_add_on</span
+          ><span class="font-medium">Đặt lịch khám</span></a
+        >
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+          href="lich-kham.html"
+          ><span class="material-symbols-outlined">event_available</span
+          ><span class="font-medium">Lịch của tôi</span></a
+        >
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+          href="#"
+          ><span class="material-symbols-outlined">prescriptions</span
+          ><span class="font-medium">Lịch sử đơn thuốc</span></a
+        >
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors"
+          href="patient-info.html"
+          ><span class="material-symbols-outlined">settings</span
+          ><span class="font-medium">Quản lý hồ sơ</span></a
+        >
+      </nav>
+      <div class="mt-auto pt-6">
+        <a
+          class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-primary transition-colors"
+          href="#"
+          onclick="
+            API.logout();
+            return false;
+          "
+          ><span class="material-symbols-outlined">logout</span
+          ><span>Đăng xuất</span></a
+        >
+      </div>
+    </aside>
+
+    <main class="md:ml-72 min-h-screen">
+      <!-- Thanh trên -->
+      <header
+        class="flex justify-between items-center w-full px-5 md:px-8 py-4 sticky top-0 z-40 bg-surface/80 backdrop-blur-3xl"
+      >
+        <h1 class="font-headline font-bold text-primary text-2xl">Tổng quan</h1>
+        <div class="flex items-center gap-5">
+          <span
+            class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer"
+            >notifications</span
+          >
+          <div
+            class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center border-2 border-primary-fixed"
+          >
+            <span id="avatar" class="text-primary font-bold text-sm">·</span>
+          </div>
+          <a
+            href="booking.html"
+            class="hidden sm:block btn-primary-gradient text-on-primary py-2 px-6 rounded-full text-sm font-semibold"
+            >Đặt lịch ngay</a
+          >
+        </div>
+      </header>
+
+      <div class="max-w-6xl mx-auto px-5 md:px-8 py-6 space-y-8">
+        <!-- Lời chào -->
+        <section
+          class="relative overflow-hidden rounded-xl btn-primary-gradient text-on-primary p-7 md:p-9"
+        >
+          <div
+            class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-primary-fixed/10"
+          ></div>
+          <div
+            class="absolute right-24 -bottom-16 w-48 h-48 rounded-full bg-primary-fixed/10"
+          ></div>
+          <div
+            class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-5"
+          >
+            <div>
+              <p
+                id="heroDate"
+                class="text-sm text-on-primary-container font-medium"
+              >
+                &nbsp;
+              </p>
+              <h2
+                class="font-headline font-extrabold text-3xl md:text-4xl mt-1"
+              >
+                Xin chào, <span id="heroName">…</span>
+              </h2>
+              <p class="text-sm text-on-primary-container mt-2">
+                Mã bệnh nhân:
+                <b id="heroCode" class="font-mono text-on-primary">—</b>
+              </p>
+            </div>
+            <a
+              href="booking.html"
+              class="inline-flex items-center justify-center gap-2 bg-white text-primary font-bold rounded-full px-7 py-3 hover:scale-105 transition-transform self-start md:self-auto"
+            >
+              <span class="material-symbols-outlined">calendar_add_on</span>Đặt
+              lịch khám
+            </a>
+          </div>
+        </section>
+
+        <!-- Số liệu -->
+        <section id="stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="skeleton h-28"></div>
+          <div class="skeleton h-28"></div>
+          <div class="skeleton h-28"></div>
+          <div class="skeleton h-28"></div>
+        </section>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <!-- Cột trái: lịch sắp tới -->
+          <section class="lg:col-span-2 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline font-bold text-lg">Lịch khám sắp tới</h3>
+              <a
+                href="lich-kham.html"
+                class="text-sm font-semibold text-primary hover:underline"
+                >Xem tất cả</a
+              >
+            </div>
+            <div id="nextBox"><div class="skeleton h-56"></div></div>
+            <div id="upList" class="space-y-3"></div>
+          </section>
+
+          <!-- Cột phải: đơn thuốc + hồ sơ -->
+          <div class="space-y-6">
+            <section
+              class="rounded-xl bg-surface-container-lowest p-6 border border-outline-variant/30 shadow-sm"
+            >
+              <h3 class="font-headline font-bold text-lg mb-4">
+                Đơn thuốc gần đây
+              </h3>
+              <div id="rxBox" class="space-y-4">
+                <div class="skeleton h-24"></div>
+              </div>
+            </section>
+            <section
+              class="rounded-xl bg-surface-container-lowest p-6 border border-outline-variant/30 shadow-sm"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-headline font-bold text-lg">Hồ sơ của bạn</h3>
+                <span id="profPct" class="text-sm font-bold text-primary"
+                  >—</span
+                >
+              </div>
+              <div
+                class="h-2 rounded-full bg-surface-container overflow-hidden"
+              >
+                <div
+                  id="profBar"
+                  class="h-full btn-primary-gradient rounded-full transition-all"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <div
+                id="profMsg"
+                class="mt-3 text-sm text-on-surface-variant"
+              ></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Truy cập nhanh (cũng là điều hướng trên điện thoại) -->
+        <section class="grid sm:grid-cols-3 gap-4">
+          <a
+            href="booking.html"
+            class="group rounded-xl bg-surface-container-lowest p-5 border border-outline-variant/30 hover:border-primary transition-colors flex items-center gap-4"
+            ><span
+              class="w-12 h-12 rounded-full bg-primary-fixed text-primary flex items-center justify-center"
+              ><span class="material-symbols-outlined"
+                >calendar_add_on</span
+              ></span
+            ><span
+              ><b class="block">Đặt lịch khám</b
+              ><span class="text-sm text-on-surface-variant"
+                >Chọn chuyên khoa, bác sĩ, giờ khám</span
+              ></span
+            ></a
+          >
+          <a
+            href="lich-kham.html"
+            class="group rounded-xl bg-surface-container-lowest p-5 border border-outline-variant/30 hover:border-primary transition-colors flex items-center gap-4"
+            ><span
+              class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center"
+              ><span class="material-symbols-outlined"
+                >event_available</span
+              ></span
+            ><span
+              ><b class="block">Lịch của tôi</b
+              ><span class="text-sm text-on-surface-variant"
+                >Xem, hủy các lịch hẹn</span
+              ></span
+            ></a
+          >
+          <a
+            href="patient-info.html"
+            class="group rounded-xl bg-surface-container-lowest p-5 border border-outline-variant/30 hover:border-primary transition-colors flex items-center gap-4"
+            ><span
+              class="w-12 h-12 rounded-full bg-tertiary-fixed text-tertiary flex items-center justify-center"
+              ><span class="material-symbols-outlined">settings</span></span
+            ><span
+              ><b class="block">Quản lý hồ sơ</b
+              ><span class="text-sm text-on-surface-variant"
+                >Thông tin cá nhân, bảo mật</span
+              ></span
+            ></a
+          >
+        </section>
+
+        <p id="syncAt" class="text-xs text-outline text-right"></p>
+      </div>
+    </main>
+
+    <script src="js/tong-quan.js"></script>
+  </body>
+</html>
