@@ -1,9 +1,9 @@
 # ROOM of HEALTH – Hệ thống quản lý phòng khám
 
 Nhóm: Phạm Đình Khang
-Nguyễn Lê Hu Vũ
+Nguyễn Lê Huy Vũ
 Hy A Nik Ka
-Nguyễn nHật Vũ
+Nguyễn Nhật Vũ
 Hoàng · Đề tài: Quản lý phòng khám
 
 ## Công nghệ
