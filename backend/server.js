@@ -542,6 +542,14 @@ const routes = {
         .get(d.id, b.date, b.time)
     )
       throw fail(409, "Khung giờ này vừa có người đặt, vui lòng chọn giờ khác");
+    if (
+      db
+        .prepare(
+          "SELECT 1 FROM appointments WHERE patient_id=? AND date=? AND time=? AND status!='cancelled'",
+        )
+        .get(u.id, b.date, b.time)
+    )
+      throw fail(409, "Bạn đã có lịch khám khác vào khung giờ này");
     const id = "appt_" + crypto.randomUUID().slice(0, 8);
     const ins = db
       .prepare(
