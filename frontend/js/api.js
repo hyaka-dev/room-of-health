@@ -18,7 +18,7 @@ const API = {
   post: (u, b) => API.req("POST", u, b || {}),
   put: (u, b) => API.req("PUT", u, b),
   patch: (u, b) => API.req("PATCH", u, b || {}),
-  home: (role) => (role === "patient" ? "lich-kham.html" : "staff.html"),
+  home: (role) => (role === "patient" ? "tong-quan.html" : "staff.html"),
   // Chặn truy cập nếu chưa đăng nhập / sai vai trò
   async guard(roles) {
     try {
